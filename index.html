@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Startup Bootcamp 2026 — by IEDC CEV</title>
+  <meta name="description"
+    content="Join the Startup Bootcamp 2026 conducted by IEDC CEV — an immersive one-day innovation bootcamp featuring hands-on workshops, expert speakers, and startup tracks. Build the future." />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- CDN Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js" defer></script>
+</head>
+
+<body>
+
+  <!-- ░░░ Custom Cursor ░░░ -->
+  <div class="cursor-dot" id="cursor-dot"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
+
+  <!-- ░░░ Preloader ░░░ -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-orbitals">
+      <div class="preloader-ring">
+        <div class="orbit-dot"></div>
+      </div>
+      <div class="preloader-ring">
+        <div class="orbit-dot"></div>
+      </div>
+      <div class="preloader-ring">
+        <div class="orbit-dot"></div>
+      </div>
+      <div class="preloader-core"></div>
+    </div>
+    <div class="preloader-progress">
+      <div class="preloader-progress-fill" id="progress-fill"></div>
+    </div>
+    <div class="preloader-percent" id="progress-percent">0%</div>
+  </div>
+
+  <!-- ░░░ Floating Particles ░░░ -->
+  <div class="particles-overlay"></div>
+
+  <!-- ░░░ Navbar ░░░ -->
+  <nav class="navbar" id="navbar">
+    <a href="#" class="nav-logo">
+      <img src="logo-dark.png" alt="IEDC CEV" class="logo-img-dark" />
+      <img src="logo-light.png" alt="IEDC CEV" class="logo-img-light" />
+    </a>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#tracks">Tracks</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#speakers">Speakers</a></li>
+      <li><a href="#register">Register</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <div class="theme-toggle" id="theme-toggle" title="Toggle Dark/Light Mode">
+        <div class="theme-toggle-knob">
+          <span id="theme-icon">🌙</span>
+        </div>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ░░░ Hero Section ░░░ -->
+  <section class="hero" id="home">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-content">
+      <div class="hero-badge">🚀 <span>March 28, 2026</span> · Innovation Hub</div>
+      <h1 class="hero-title">
+        <span class="gradient-text">Innovate.</span><br />
+        Build. Launch.
+      </h1>
+      <p class="hero-subtitle">
+        A one-day immersive bootcamp where ideas become reality.
+        Learn from industry experts, build real projects, and kickstart your startup journey.
+      </p>
+      <a href="#register" class="hero-cta">
+        Register Now →
+      </a>
+    </div>
+    <div class="hero-scroll-hint">
+      <div class="scroll-mouse"></div>
+      <span class="scroll-text">Scroll</span>
+    </div>
+  </section>
+
+  <!-- ░░░ About Section ░░░ -->
+  <section id="about">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-label">What is this?</span>
+        <h2 class="section-title">The Ultimate Startup Bootcamp</h2>
+        <p class="section-desc">
+          Startup Bootcamp by IEDC CEV is a high-energy, one-day experience designed to ignite creativity,
+          develop technical skills, and connect you with the startup ecosystem.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card reveal-3d">
+          <div class="about-icon">🧠</div>
+          <h3>Learn</h3>
+          <p>Hands-on workshops led by industry professionals covering AI, Web3, Cloud, and more. No boring lectures —
+            just real skills.</p>
+        </div>
+        <div class="about-card reveal-3d">
+          <div class="about-icon">🔨</div>
+          <h3>Build</h3>
+          <p>Work in teams to build real products. From ideation to prototype, you'll ship something meaningful in one
+            intense day.</p>
+        </div>
+        <div class="about-card reveal-3d">
+          <div class="about-icon">🚀</div>
+          <h3>Launch</h3>
+          <p>Pitch your project to investors and mentors. Top teams get incubation support, mentorship, and funding
+            opportunities.</p>
+        </div>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="stats-row reveal-3d">
+        <div class="stat-item">
+          <div class="stat-number" data-count="500" data-suffix="+">0</div>
+          <div class="stat-label">Participants</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-count="20" data-suffix="+">0</div>
+          <div class="stat-label">Mentors</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-count="1">0</div>
+          <div class="stat-label">Day</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-count="4" data-suffix="+">0</div>
+          <div class="stat-label">Speakers</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░░ Tracks Section ░░░ -->
+  <section class="tracks-section" id="tracks">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-label">Explore</span>
+        <h2 class="section-title">Bootcamp Tracks</h2>
+        <p class="section-desc">
+          Choose your path. Each track is designed to take you from zero to hero with hands-on projects and expert
+          guidance.
+        </p>
+      </div>
+
+      <div class="tracks-grid">
+        <div class="track-card reveal-left">
+          <span class="track-emoji">💡</span>
+          <h3>Ideation & Validation</h3>
+          <p>Learn how to identify real-world problems, brainstorm innovative solutions, and validate your startup idea
+            with potential customers.</p>
+          <span class="track-tag">🔥 Most Popular</span>
+        </div>
+        <div class="track-card reveal-3d">
+          <span class="track-emoji">🛠️</span>
+          <h3>MVP Building</h3>
+          <p>Turn your idea into a working Minimum Viable Product using no-code/low-code tools or scalable modern tech
+            stacks.</p>
+          <span class="track-tag">Hands-On</span>
+        </div>
+        <div class="track-card reveal-right">
+          <span class="track-emoji">📈</span>
+          <h3>Go-to-Market Strategy</h3>
+          <p>Explore growth hacking, early user acquisition, and marketing strategies to gain your first 100 paying
+            customers.</p>
+          <span class="track-tag">Marketing</span>
+        </div>
+        <div class="track-card reveal-left">
+          <span class="track-emoji">🎤</span>
+          <h3>Pitching & Fundraising</h3>
+          <p>Master the art of storytelling. Create compelling pitch decks and learn what investors look for in
+            early-stage startups.</p>
+          <span class="track-tag">Essential</span>
+        </div>
+        <div class="track-card reveal-3d">
+          <span class="track-emoji">🎨</span>
+          <h3>UI/UX Design</h3>
+          <p>Master Figma and user-centric design principles. Create intuitive interfaces that users love interacting
+            with.</p>
+          <span class="track-tag">Creative</span>
+        </div>
+        <div class="track-card reveal-right">
+          <span class="track-emoji">🤖</span>
+          <h3>AI for Startups</h3>
+          <p>Leverage cutting-edge AI and LLM tools to automate business processes, generate content, and build
+            intelligent products rapidly.</p>
+          <span class="track-tag">Trending</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░░ Schedule Section ░░░ -->
+  <section id="schedule">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-label">Agenda</span>
+        <h2 class="section-title">Event Schedule</h2>
+        <p class="section-desc">
+          One power-packed day of workshops, talks, and building sessions. Here's what to expect.
+        </p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">9:00 AM · Registration & Networking</div>
+          <div class="timeline-card">
+            <h3>🎉 Opening & Keynote</h3>
+            <p>Welcome address by IEDC CEV, inspiring founder keynote, and team formation for solo attendees.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">10:30 AM · Morning Sprint</div>
+          <div class="timeline-card">
+            <h3>💡 Ideation & Problem Validation</h3>
+            <p>Define your core problem statement. Conduct quick market research and validate your startup idea with
+              mentor feedback.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">12:00 PM · Masterclass</div>
+          <div class="timeline-card">
+            <h3>📈 Business Model Canvas</h3>
+            <p>Learn how to map out your revenue streams, cost structure, and unique value proposition effectively.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">1:00 PM · Lunch Break</div>
+          <div class="timeline-card">
+            <h3>🍕 Founder's Lunch</h3>
+            <p>Refuel and network. Casual AMA sessions with successful founders and investors during the break.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">2:00 PM · Afternoon Sprint</div>
+          <div class="timeline-card">
+            <h3>🛠️ Build & Pitch Prep</h3>
+            <p>Create your early MVP or high-fidelity mockup. Finalize your pitch deck story and practice delivery.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">4:30 PM · The Climax</div>
+          <div class="timeline-card">
+            <h3>🔥 Final Pitches to Investors</h3>
+            <p>3-minute pitches followed by Q&A. Present your startup to a panel of angel investors and industry
+              experts.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">6:00 PM · Closing Ceremony</div>
+          <div class="timeline-card">
+            <h3>🏆 Awards & Networking Dinner</h3>
+            <p>Winners announced, incubation prizes awarded, followed by an open networking dinner to celebrate.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░░ Speakers Section ░░░ -->
+  <section id="speakers">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-label">Learn From the Best</span>
+        <h2 class="section-title">Featured Speakers</h2>
+        <p class="section-desc">
+          Industry leaders and tech pioneers who will share their knowledge and experience.
+        </p>
+      </div>
+
+      <div class="speakers-grid">
+        <div class="speaker-card reveal-3d">
+          <div class="speaker-avatar">👩‍💻</div>
+          <h3>Dr. Priya Sharma</h3>
+          <div class="speaker-role">AI Research Lead, Google</div>
+          <p>Expert in large language models and responsible AI. 15+ years in machine learning research.</p>
+        </div>
+        <div class="speaker-card reveal-3d">
+          <div class="speaker-avatar">👨‍🚀</div>
+          <h3>Rahul Menon</h3>
+          <div class="speaker-role">CTO, TechStartup Inc.</div>
+          <p>Serial entrepreneur and full-stack architect. Built products serving 10M+ users globally.</p>
+        </div>
+        <div class="speaker-card reveal-3d">
+          <div class="speaker-avatar">👩‍🔬</div>
+          <h3>Anita Krishnan</h3>
+          <div class="speaker-role">Blockchain Lead, Polygon</div>
+          <p>Web3 pioneer and smart contract security expert. Contributor to major DeFi protocols.</p>
+        </div>
+        <div class="speaker-card reveal-3d">
+          <div class="speaker-avatar">👨‍🎨</div>
+          <h3>Vivek Nair</h3>
+          <div class="speaker-role">Design Director, Figma</div>
+          <p>Award-winning designer shaping the future of collaborative design tools and design systems.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░░ Register Section ░░░ -->
+  <section class="register-section" id="register">
+    <div class="section-container">
+      <div class="register-box reveal-3d">
+        <span class="section-label">Limited Spots</span>
+        <h2>Ready to <span class="gradient-text">Build the Future?</span></h2>
+        <p>Secure your spot at the most anticipated bootcamp of 2026. Early bird registration closes soon.</p>
+
+        <!-- Google Form Link -->
+        <div style="margin-top: 2rem;">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSemQMCb0gG23eM-IeqgrC6Gxz8BeMpPoXgFT0psxg_kucrqKw/viewform"
+            target="_blank" rel="noopener noreferrer" class="hero-cta" style="display: inline-block;">
+            Register →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░░ Floating Countdown ░░░ -->
+  <div class="floating-countdown" id="floating-countdown">
+    <div class="countdown-label">🚀 Event starts in</div>
+    <div class="countdown-units">
+      <div class="countdown-unit">
+        <span class="countdown-value" id="cd-days">00</span>
+        <span class="countdown-unit-label">Days</span>
+      </div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-unit">
+        <span class="countdown-value" id="cd-hours">00</span>
+        <span class="countdown-unit-label">Hrs</span>
+      </div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-unit">
+        <span class="countdown-value" id="cd-mins">00</span>
+        <span class="countdown-unit-label">Min</span>
+      </div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-unit">
+        <span class="countdown-value" id="cd-secs">00</span>
+        <span class="countdown-unit-label">Sec</span>
+      </div>
+    </div>
+    <button class="countdown-close" id="countdown-close" aria-label="Close countdown">✕</button>
+  </div>
+
+  <!-- ░░░ Footer ░░░ -->
+  <footer class="footer">
+    <div class="footer-logo">
+      <img src="logo-dark.png" alt="IEDC CEV" class="logo-img-dark" />
+      <img src="logo-light.png" alt="IEDC CEV" class="logo-img-light" />
+      <span>Startup Bootcamp</span>
+    </div>
+    <div class="footer-social">
+      <a href="#" title="Instagram" aria-label="Instagram">📸</a>
+      <a href="#" title="Twitter" aria-label="Twitter">🐦</a>
+      <a href="#" title="LinkedIn" aria-label="LinkedIn">💼</a>
+      <a href="#" title="GitHub" aria-label="GitHub">🐙</a>
+    </div>
+    <p class="footer-copy">© 2026 IEDC CEV. Powered by Innovation.</p>
+  </footer>
+
+  <!-- Main Script -->
+  <script src="script.js"></script>
+
+</body>
+
+</html>
